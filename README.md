@@ -38,7 +38,7 @@ pub fn start_actor(registry: GroupRegistry(String)) -> actor.StartResult(_) {
   actor.new_with_initialiser(100, fn(_) {
     // Join a group named "updates"
     let self = process.self()
-    let subject = group_registry.join(registry, "extra-cool-processes", self)
+    let subject = group_registry.join(registry, "updates", self)
     // Add the group subject to the selector so messages will be received
     actor.initialised(Nil)
     |> actor.selecting(process.new_selector() |> process.select(subject))
