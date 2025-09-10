@@ -35,9 +35,10 @@ import gleam/otp/actor
 import group_registry.{type GroupRegistry}
 
 pub fn start_actor(registry: GroupRegistry(String)) -> actor.StartResult(_) {
-  actor.new_with_initialiser(100, fn(_) { 
+  actor.new_with_initialiser(100, fn(_) {
     // Join a group named "updates"
-    let subject = group_registry.join(registry, "extra-cool-processes")
+    let self = process.self()
+    let subject = group_registry.join(registry, "extra-cool-processes", self)
     // Add the group subject to the selector so messages will be received
     actor.initialised(Nil)
     |> actor.selecting(process.new_selector() |> process.select(subject))
@@ -51,7 +52,7 @@ pub fn start_actor(registry: GroupRegistry(String)) -> actor.StartResult(_) {
 }
 ```
 
-Other processes can then publish messages to the members of the group. 
+Other processes can then publish messages to the members of the group.
 
 ```gleam
 import gleam/erlang/process
